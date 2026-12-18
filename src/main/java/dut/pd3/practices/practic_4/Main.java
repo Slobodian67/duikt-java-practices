@@ -1,6 +1,10 @@
 package dut.pd3.practices.practic_4;
 
 import com.github.javafaker.Faker;
+import dut.pd3.practices.practic_4.model.Clothing;
+import dut.pd3.practices.practic_4.model.Electronics;
+import dut.pd3.practices.practic_4.model.Product;
+import dut.pd3.practices.practic_4.processing.OrderProcessor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,13 +34,13 @@ public class Main {
         OrderProcessor<Product> processor = new OrderProcessor<>();
         ExecutorService executor = Executors.newFixedThreadPool(4);
 
-        // Обробка через лямбда-вираз та посилання на метод
+        // Обробка через лямбда-вираз
         orders.forEach(order -> executor.submit(() -> processor.processOrder(order)));
 
         executor.shutdown();
         executor.awaitTermination(10, TimeUnit.SECONDS);
 
-        System.out.println("\nФільтрація лише одягу (метод-референс):");
+        System.out.println("\nФільтрація лише одягу (посилання на метод):");
         orders.stream()
                 .filter(p -> p instanceof Clothing)
                 .forEach(System.out::println);

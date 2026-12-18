@@ -1,4 +1,4 @@
-package dut.pd3.practices.practic_4;
+package dut.pd3.practices.practic_4.model;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -9,6 +9,6 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
-public class Clothing extends Product {
-    private String size;
+public class Electronics extends Product {
+    private int warrantyMonths;
 }
