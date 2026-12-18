@@ -1,4 +1,4 @@
-package dut.pd3.practices;
+package dut.pd3.practices.practic_1;
 
 import lombok.Getter;
 import lombok.Setter;
